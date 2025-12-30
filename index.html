@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>24 Reasons Why I Love You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom, #5bd2ef, #9da8aaf2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    h1 {
+        margin-bottom: 10px;
+    }
+
+    /* Jar */
+    .jar-container {
+        position: relative;
+        width: 260px;
+        height: 380px;
+        margin-top: 20px;
+    }
+
+    .jar {
+        width: 100%;
+        height: 100%;
+        border: 6px solid #632e0a;
+        border-radius: 30px 30px 50px 50px;
+        background: rgba(255, 255, 255, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Lid */
+    .lid {
+        position: absolute;
+        top: -30px;
+        width: 100%;
+        height: 40px;
+        background: #5d2f0d;
+        border-radius: 10px 10px 0 0;
+    }
+
+    /* Label */
+    .label {
+        position: absolute;
+        top: 140px;
+        width: 80%;
+        left: 5%;
+        background: #fff7e6;
+        border: 2px outlined #84bed5;
+        text-align: center;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: text;
+    }
+
+    /* Letters */
+    .letter {
+        position: absolute;
+        width: 60px;
+        height: 40px;
+        background: #e21bb3;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        cursor: pointer;
+        transition: transform 1s ease, top 1s ease;    
+}
+
+    /* Output letter */
+    .output {
+        margin-top: 30px;
+        min-height: 100px;
+        width: 90%;
+        max-width: 400px;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        font-size: 18px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background: #8b2b88;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #431d49;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>From Me To You, With Love.</h1>
+
+<div class="jar-container">
+    <div class="lid"></div>
+
+    <div class="jar" id="jar">
+        <div class="label" contenteditable="true">
+            24 Reasons Why You Are The Best!
+        </div>
+    </div>
+</div>
+
+<button onclick="takeLetter()">Pick a Letter!</button>
+
+<div class="output" id="output">
+    Click “Take a Letter” 💌
+</div>
+
+<script>
+    const jar = document.getElementById("jar");
+    const output = document.getElementById("output");
+
+    // ✏️ EDIT YOUR 24 LETTERS HERE
+    let lettersText = [
+        "You always make me happy & for that, I will always love you, sweetheart.",
+        "Your drive inspires me to become a better individual.",
+        "You never forget my likes and dislikes.",
+        "You believe in me & in my dreams.",
+        "You make life worth living.",
+        "You listen attentively, & pay attention to the little things I do & say.",
+        "You are patient with me.",
+        "You go above and beyond your ways to ensure I am okay.",
+        "You never forget to check up on me, no matter how busy you are.",
+        "You support my dreams & encourage me to go reach even higher skies.",
+        "You make me feel loved and cherised.",
+        "You bring out the best in me.",
+        "You apologize whenever you are wrong or mistaken.",
+        "You care deeply about me.",
+        "You make my gloomy days brighter just by talking to you.",
+        "You understand me better than anyone else.",
+        "You remember every detail about me, since the first day we met.",
+        "You prioritize me.",
+        "We are literally the same person, INSEPERABLE!",
+        "You make me feel safe when I am in your arms.",
+        "You love me.",
+        "You light up when you see me, which is beautiful to witness.",
+        "You are VERY considerate.",
+        "You spoil me in every chance you get."
+    ];
+
+    let letters = [];
+
+    function createLetters() {
+        lettersText.forEach((text, i) => {
+            const letter = document.createElement("div");
+            letter.className = "letter";
+            letter.textContent = `Letter ${i + 1}`;
+            letter.dataset.fullText = text;
+
+            letter.style.top = Math.random() * 280 + "px";
+            letter.style.left = Math.random() * 180 + "px";
+
+            jar.appendChild(letter);
+            letters.push(letter);
+        });
+    }
+
+    function takeLetter() {
+       if (letters.length === 0) { output.innerHTML = "Oops! The jar is empty💔"; return; } const letter = letters.pop(); const text = letter.dataset.fullText; letter.style.top = "-120px"; letter.style.transform = "scale(1.3)"; setTimeout(() => { letter.remove(); output.innerHTML = text; }, 1000); }
+
+
+    createLetters();
+</script>
+
+</body>
+</html>
